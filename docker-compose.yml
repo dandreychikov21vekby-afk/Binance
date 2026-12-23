@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:///./business_control.db
+      APP_SECRET: dev-only-change-before-deploy
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+  web:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
